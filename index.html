@@ -2,22 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Our journey to 2027</title>
-<meta name="claude:search" content="A romantic New Year greeting for a partner, made for phones. Scrolling walks two small 3D figures along a road through six chapters of a love story, from childhood to a wedding, ending in fireworks. Also a scroll story, love timeline or interactive greeting card.">
+<title>Gugu and Santosh</title>
+<meta name="claude:search" content="A romantic scroll story made for phones. Scrolling walks two 3D figures through eight chapters: a birthday chat, two distant homes, bus and train journeys to Baripada, a New Year greeting with fireworks, an Indian wedding and a home in Hyderabad. Also a love timeline or interactive greeting card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
-html{color-scheme:light;background:#123047}
+html{color-scheme:light;background:linear-gradient(#0b2340,#b9506a) fixed}
 body{margin:0;color:#3a1024;font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
-#sky,#scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh}
-#sky{background:linear-gradient(#0d2b45,#c8506b 62%)}
-#scene{display:block}
+#scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
 main{position:relative}
 h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 header{height:100vh;height:100svh;padding:max(9svh,40px) 24px 28px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;color:#fff}
 h1{font-size:clamp(42px,12vw,76px);max-width:11ch;margin:0 auto;text-shadow:0 2px 24px #0d2b4599}
-#count{margin:12px 0 0;font-size:18px;font-variant-numeric:tabular-nums;text-shadow:0 1px 10px #0d2b45}
+#intro{margin:12px 0 0;font-size:20px;text-shadow:0 1px 10px #0d2b45}
+#count{font-weight:600;color:#b3123f;font-size:19px;font-variant-numeric:tabular-nums}
 #go{align-self:center;color:#3a1024;background:#ffe3d3;text-decoration:none;font-weight:600;padding:11px 24px;border-radius:99px}
 section{height:165vh;height:165svh;display:flex;align-items:flex-end;padding:0 16px 22px;perspective:900px}
 article{position:sticky;bottom:22px;width:100%;max-width:520px;margin:0 auto;padding:22px 22px 24px;background:#fff3ea;border-radius:22px;box-shadow:0 6px 0 #e9b9a6,0 22px 44px #3a102455;transform-origin:50% 100%;will-change:transform}
@@ -31,17 +30,17 @@ button:active{background:#8d0c30}
 </style>
 </head>
 <body>
-<div id="sky"></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <main>
   <header>
-    <div><h1 id="title">Happy New Year, my love</h1><p id="count"></p></div>
+    <div><h1 id="title">For my Gugu</h1><p id="intro">Our story, from Santosh</p></div>
     <a id="go" href="#chapter-1">Scroll to walk our story</a>
   </header>
   <div id="chapters"></div>
 </main>
 <script src="story.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="world.js"></script>
 <script src="journey.js"></script>
 </body>
 </html>
