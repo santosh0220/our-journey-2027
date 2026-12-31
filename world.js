@@ -569,7 +569,14 @@ function startWorld(canvas, chapterNow, onSize) {
     const lips = mat(her ? '#b5273f' : '#8c4238'), sm = hd(new T.TorusGeometry(.05, .0095, 8, 18, 2.2), lips, 0, -.062, -.166); sm.rotation.z = Math.PI + .47;
     const wed = new T.Group(); b.add(wed);
     if (her) {
-      hd(ball(.013, 10), red, 0, .055, -.183); hd(ball(.09), hair, 0, -.02, .215); // bindi and bun with jasmine
+      // Her glasses: two rims, a gold bridge and arms back to the ears
+      const rim = mat('#4a2418', { metalness: .5, roughness: .25 });
+      for (const k of [-1, 1]) {
+        const g1 = hd(new T.TorusGeometry(.056, .0075, 10, 32), rim, k * .068, -.002, -.196); g1.scale.set(1.08, .94, 1); g1.rotation.y = k * .16;
+        const arm = hd(cyl(.0055, .0055, .19, 8), gold, k * .158, .012, -.1); arm.rotation.set(Math.PI / 2, 0, k * -.3);
+      }
+      hd(cyl(.0055, .0055, .03, 8), gold, 0, .012, -.203).rotation.z = Math.PI / 2;
+      hd(ball(.013, 10), red, 0, .066, -.181); hd(ball(.09), hair, 0, -.02, .215); // bindi and bun with jasmine
       many(marigold, white, Array.from({ length: 16 }, (_, i) => [Math.cos(i / 16 * TAU) * .095, -.02 + Math.sin(i / 16 * TAU) * .095, .2, .026]), H);
       const br = add(turned([[.95, .012], [1.05, .035], [1.35, .05], [1.7, .055]], 12, (a, k) => 1 + .16 * Math.sin(k * 45), 40), hair, .02, .05, .235); br.rotation.x = -.02;
       const veil = cloth([[0, 2.14, -.06], [0, 2.13, .12], [0, 1.95, .29], [0, 1.5, .32], [0, .85, .36]], .5, border, wed); veil.position.y = 0;
