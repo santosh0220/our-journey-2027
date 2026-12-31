@@ -4,3 +4,5 @@ serve.ps1
 photos/*.jpg
 photos/*.jpeg
 photos/*.png
+# The video is for sharing directly, not for the website
+*.mp4
