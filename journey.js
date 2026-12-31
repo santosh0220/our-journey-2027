@@ -23,6 +23,14 @@ STORY.chapters.forEach((c, i) => {
   }
   s.append(a); $('chapters').append(s);
 });
+$('album-title').textContent = STORY.album.title;
+$('closing').textContent = STORY.album.closing;
+STORY.album.photos.forEach(p => {
+  const f = document.createElement('figure'), im = document.createElement('img'), c = document.createElement('figcaption');
+  f.className = p.half ? 'half' : ''; im.src = p.src; im.alt = p.caption; im.style.objectPosition = (p.focus || '50%') + ' 50%';
+  c.textContent = p.caption; f.append(im, c); $('wall').append(f);
+});
+const frames = [...document.querySelectorAll('figure')];
 const sections = [...document.querySelectorAll('section')], cards = [...document.querySelectorAll('article')];
 
 $('go').onclick = e => {
@@ -57,6 +65,12 @@ function tiltCards() {
     const k = Math.min(1, Math.max(0, (innerHeight - s.getBoundingClientRect().top) / (innerHeight * .6)));
     cards[i].style.transform = k < 1 ? `rotateX(${(1 - k) * -38}deg) scale(${.88 + .12 * k})` : 'none';
     cards[i].style.opacity = Math.min(1, k * 5);
+  });
+  // Frames swing into place as they come up
+  const top = $('wall').getBoundingClientRect().top;
+  frames.forEach((f, i) => {
+    const k = Math.min(1, Math.max(0, (innerHeight - top - f.offsetTop) / (innerHeight * .45)));
+    f.style.transform = k < 1 ? `rotateX(${(1 - k) * 32}deg) rotateY(${(1 - k) * (i % 2 ? -28 : 28)}deg)` : 'none';
   });
 }
 addEventListener('scroll', tiltCards, { passive: true });

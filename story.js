@@ -56,5 +56,16 @@ const STORY = {
       text: "No more buses to catch, no more trains to leave on. Just you and me, going home to the same door. I love you, Gugu.",
       photo: ""
     }
-  ]
+  ],
+  // The photo wall at the very end. "focus" is the part of the photo to keep in view, from left to right.
+  album: {
+    title: "The real us",
+    photos: [
+      { src: "photos/web/her.jpg", caption: "You", focus: "76%", half: true },
+      { src: "photos/web/him.jpg", caption: "Me", focus: "50%", half: true },
+      { src: "photos/web/us.jpg", caption: "Us" },
+      { src: "photos/web/us-two.jpg", caption: "Always us" }
+    ],
+    closing: "Forever yours, Santosh"
+  }
 };

@@ -1,2 +1,6 @@
 .claude/
 serve.ps1
+# Full-size originals stay on this computer only
+photos/*.jpg
+photos/*.jpeg
+photos/*.png

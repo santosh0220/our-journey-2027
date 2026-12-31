@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gugu and Santosh</title>
-<meta name="claude:search" content="A romantic scroll story made for phones. Scrolling walks two 3D figures through eight chapters: a birthday chat, two distant homes, bus and train journeys to Baripada, a New Year greeting with fireworks, an Indian wedding and a home in Hyderabad. Also a love timeline or interactive greeting card.">
+<meta name="claude:search" content="A romantic scroll story made for phones. Scrolling walks two 3D figures through eight chapters: a birthday chat, two distant homes, bus and train journeys to Baripada, a New Year greeting with fireworks, an Indian wedding and a home in Hyderabad, ending in a wall of framed photos. Also a love timeline or interactive greeting card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap">
 <style>
@@ -24,6 +24,17 @@ article p{margin:10px 0 0}
 article .when{margin:0 0 4px;color:#b3123f;font-weight:600;font-size:16px}
 h2{font-size:clamp(32px,8.4vw,42px)}
 article img{display:block;width:100%;max-height:34svh;object-fit:cover;border-radius:14px;margin-bottom:14px}
+footer{position:relative;overflow-x:clip;margin-top:45vh;margin-top:45svh;padding:92px 18px 64px;background:#7a0c2c;color:#ffe9d2;text-align:center}
+footer::before{content:"";position:absolute;inset:-17px 0 auto;height:34px;background:radial-gradient(circle,#ffd34d 0 22%,#ff9a12 24% 58%,#e87200 60% 68%,#0000 70%) 50% 0/34px 34px repeat-x}
+footer::after{content:"";position:absolute;inset:14px 0 auto;height:44px;background:radial-gradient(circle 11px,#ffc52e 0 34%,#f58300 40% 90%,#0000) 50% 0/68px 22px repeat}
+footer h2{font-size:clamp(40px,11vw,60px)}
+#wall{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 30px;max-width:620px;margin:32px auto 0;perspective:900px}
+figure{margin:0;grid-column:1/-1;will-change:transform}
+figure.half{grid-column:auto}
+figure img{display:block;width:100%;height:auto;border:7px solid #fff3ea;outline:5px solid #e3a634;outline-offset:0;border-radius:2px;box-shadow:0 0 0 7px #a96f14,0 20px 30px #2c0210aa}
+.half img{aspect-ratio:3/4;object-fit:cover}
+figcaption{margin-top:18px;font:400 23px/1.2 "Rozha One",Georgia,serif}
+#closing{font:400 28px/1.2 "Rozha One",Georgia,serif;margin:44px 0 0;color:#ffd36b}
 button{margin-top:16px;min-height:48px;width:100%;border:0;border-radius:99px;background:#b3123f;color:#fff;font:600 17px Mukta,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 button:active{background:#8d0c30}
 :focus-visible{outline:3px solid #ffb52e;outline-offset:3px}
@@ -37,6 +48,7 @@ button:active{background:#8d0c30}
     <a id="go" href="#chapter-1">Scroll to walk our story</a>
   </header>
   <div id="chapters"></div>
+  <footer id="album"><h2 id="album-title"></h2><div id="wall"></div><p id="closing"></p></footer>
 </main>
 <script src="story.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
